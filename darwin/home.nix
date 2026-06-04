@@ -18,13 +18,16 @@
       frogmouth
       yazi
       zellij
-      #      ollama
       nerd-fonts.fira-code
       #      aerc
       #      notmuch
       #      meli
       #      isync
       #      bitwarden-cli
+      gh-dash
+      graphviz
+      plantuml
+      drawio
       utm
       bws
       qemu
@@ -43,13 +46,10 @@
       lazydocker
       lazycli
     ];
-    # ++ [ pkgs-unstable.helm ];
     username = "${user}";
     homeDirectory = "/Users/${user}";
-    stateVersion = "25.11";
+    stateVersion = "26.05";
   };
-
-  #  services = { ollama = { enable = true; }; };
 
   programs = {
     # Better `cat`
@@ -65,5 +65,9 @@
     fastfetch.enable = true;
     mergiraf.enable = true;
     awscli.enable = true;
+    man = {
+        enable = true;
+        package = pkgs.man;
+    };
   };
 }

@@ -6,13 +6,12 @@
       autoUpdate = true;
       upgrade = true;
       cleanup = "zap";
-      extraFlags = [ "--verbose" ];
+      extraFlags = [ "--verbose" "--force-cleanup" ];
     };
 
     global = {
       autoUpdate = true;
       brewfile = true;
-      lockfiles = true;
     };
 
     # https://github.com/mas-cli/mas
@@ -23,10 +22,16 @@
     };
 
     # taps
-    # taps = [];
+    taps = [ ];
 
     # cellar apps
-    brews = [ "mas" "bitwarden-cli" "docker-credential-helper" "helm" ];
+    brews = [
+      "mas"
+      "bitwarden-cli"
+      "docker-credential-helper"
+      "structurizr-cli"
+      "helm"
+    ];
 
     # cask apps
     casks = [
