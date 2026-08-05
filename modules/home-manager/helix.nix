@@ -1,8 +1,35 @@
-{ pkgs, ... }: {
+{ pkgs, ... }:
+{
   programs.helix = {
     enable = true;
     defaultEditor = true;
-    settings = { theme = "flexoki_dark"; };
+    settings = {
+      editor = {
+        auto-save = true;
+        auto-format = true;
+      };
+      theme = "flexoki_dark";
+      keys = {
+        normal = {
+          # Raccourcis débutant par la touche Espace
+          space = {
+            "w" = ":w"; # Espace puis w
+            "W" = ":wa"; # Espace puis W (Maj + w)
+          };
+
+          # Sauvegarde rapide avec Ctrl + s en mode normal
+          "C-s" = ":w";
+        };
+
+        insert = {
+          # Sauvegarde rapide depuis le mode insertion avec Ctrl + s
+          "C-s" = [
+            "normal_mode"
+            ":w"
+          ];
+        };
+      };
+    };
 
     extraPackages = [ pkgs.tinymist ];
 
@@ -18,7 +45,7 @@
         {
           name = "nix";
           auto-format = true;
-          formatter.command = "${pkgs.nixfmt-classic}/bin/nixfmt";
+          formatter.command = "${pkgs.nixfmt}/bin/nixfmt";
           language-servers = [ "nil" ];
         }
         {
@@ -27,7 +54,10 @@
           auto-format = true;
           formatter = {
             command = "tinymist";
-            args = [ "format" "-" ];
+            args = [
+              "format"
+              "-"
+            ];
           };
         }
       ];
