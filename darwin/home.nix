@@ -66,8 +66,8 @@
     mergiraf.enable = true;
     awscli.enable = true;
     man = {
-        enable = true;
-        package = pkgs.man;
+      enable = true;
+      package = pkgs.man;
     };
   };
 }
