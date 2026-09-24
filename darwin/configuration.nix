@@ -1,4 +1,12 @@
-{ config, pkgs, user, user_uid, hostname, ... }: {
+{
+  config,
+  pkgs,
+  user,
+  user_uid,
+  hostname,
+  ...
+}:
+{
 
   # MacOS user & shell
   users = {
@@ -34,13 +42,19 @@
   };
 
   # System wide programs
-  programs = { fish.enable = true; };
+  programs = {
+    fish.enable = true;
+  };
 
   # Nix Configuration
   # https://mynixos.com/nix-darwin/options/nix
   nix = {
     enable = true;
     package = pkgs.nix;
+
+    extraOptions = ''
+      extra-sandbox-paths = /System/Library/Frameworks /System/Library/PrivateFrameworks
+    '';
 
     # extraOptions = ''
     #   extra-platforms = x86_64-linux aarch64-linux x86_64-darwin aarch64-darwin
@@ -63,14 +77,22 @@
     # };
 
     settings = {
-      trusted-users = [ "root" "${user}" ];
-      experimental-features = [ "nix-command" "flakes" ];
+      trusted-users = [
+        "root"
+        "${user}"
+      ];
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
     };
 
     # Nix Store optimisation
-    optimise = { automatic = true; };
+    optimise = {
+      automatic = true;
+    };
 
-    # Garbage collection    
+    # Garbage collection
     gc = {
       automatic = true;
       options = "--delete-older-than 30d";
@@ -116,11 +138,19 @@
           { app = "/Applications/IntelliJ IDEA.app"; }
           { app = "/Applications/iTerm.app"; }
           { app = "/Applications/Bitwarden.app"; }
-          { spacer = { small = true; }; }
+          {
+            spacer = {
+              small = true;
+            };
+          }
           { app = "/Applications/Microsoft Word.app"; }
           { app = "/Applications/Microsoft Excel.app"; }
           { app = "/Applications/Microsoft PowerPoint.app"; }
-          { spacer = { small = true; }; }
+          {
+            spacer = {
+              small = true;
+            };
+          }
           { folder = "/Applications/Utilities"; }
         ];
         tilesize = 48;
@@ -133,7 +163,9 @@
   };
 
   # Allow unfree packages
-  nixpkgs = { config.allowUnfree = true; };
+  nixpkgs = {
+    config.allowUnfree = true;
+  };
 
   power = {
     sleep = {

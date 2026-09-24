@@ -6,7 +6,10 @@
       autoUpdate = true;
       upgrade = true;
       cleanup = "zap";
-      extraFlags = [ "--verbose" "--force-cleanup" ];
+      extraFlags = [
+        "--verbose"
+        "--force-cleanup"
+      ];
     };
 
     global = {
@@ -26,6 +29,7 @@
 
     # cellar apps
     brews = [
+      "opencode"
       "mas"
       "bitwarden-cli"
       "docker-credential-helper"
@@ -56,6 +60,8 @@
       "visual-studio-code"
       "webstorm"
       "pycharm"
+      "zen"
+      "phpstorm"
     ];
 
   };

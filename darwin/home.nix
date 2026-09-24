@@ -1,4 +1,10 @@
-{ config, pkgs, pkgs-unstable, user, ... }:
+{
+  config,
+  pkgs,
+  pkgs-unstable,
+  user,
+  ...
+}:
 
 {
   fonts.fontconfig.enable = true;
