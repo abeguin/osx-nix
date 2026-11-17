@@ -53,6 +53,7 @@
       lazycli
       colima
       devenv
+      claude-code
     ];
     username = "${user}";
     homeDirectory = "/Users/${user}";
