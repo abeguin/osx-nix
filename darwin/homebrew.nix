@@ -34,10 +34,14 @@
       "bitwarden-cli"
       "structurizr-cli"
       "helm"
+      "nono"
+      "docker-credential-helper"
     ];
 
     # cask apps
     casks = [
+      "telegram-desktop"
+      "vlc"
       "kitty"
       "firefox"
       "logitech-g-hub"
@@ -60,6 +64,7 @@
       "pycharm"
       "zen"
       "phpstorm"
+      "figma"
     ];
 
   };

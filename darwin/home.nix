@@ -10,52 +10,55 @@
   fonts.fontconfig.enable = true;
 
   home = {
-    packages = with pkgs; [
-      claude-code
-      direnv
-      shellcheck
-      taskwarrior3
-      tig
-      gh
-      nil
-      jq
-      yq-go
-      jjui
-      frogmouth
-      yazi
-      zellij
-      nerd-fonts.fira-code
-      #      aerc
-      #      notmuch
-      #      meli
-      #      isync
-      #      bitwarden-cli
-      gh-dash
-      graphviz
-      plantuml
-      drawio
-      utm
-      bws
-      qemu
-      kubectl
-      k9s
-      tealdeer
-      ripgrep
-      broot
-      ouch
-      fd
-      television
-      difftastic
-      graphviz
-      lazygit
-      lazyjj
-      lazydocker
-      lazycli
-      colima
-      devenv
-      claude-code
-      glab
-    ];
+    packages =
+      with pkgs;
+      [
+        claude-code
+        docker
+        direnv
+        shellcheck
+        taskwarrior3
+        tig
+        gh
+        nil
+        jq
+        yq-go
+        jjui
+        frogmouth
+        yazi
+        zellij
+        nerd-fonts.fira-code
+        #      aerc
+        #      notmuch
+        #      meli
+        #      isync
+        #      bitwarden-cli
+        gh-dash
+        graphviz
+        plantuml
+        drawio
+        utm
+        bws
+        qemu
+        kubectl
+        k9s
+        tealdeer
+        ripgrep
+        broot
+        ouch
+        fd
+        television
+        difftastic
+        graphviz
+        lazygit
+        lazyjj
+        lazydocker
+        lazycli
+        colima
+        claude-code
+        glab
+      ]
+      ++ [ pkgs-unstable.devenv ];
     username = "${user}";
     homeDirectory = "/Users/${user}";
     stateVersion = "26.05";
