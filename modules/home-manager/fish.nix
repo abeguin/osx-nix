@@ -6,8 +6,7 @@ in
   programs.fish = {
     enable = true;
     shellInitLast = ''
-      eval "$(/opt/homebrew/bin/brew shellenv fish)";
-      eval "$(/etc/profiles/per-user/afo/bin/devenv hook fish | source)";
+      /opt/homebrew/bin/brew shellenv fish | source
     '';
     interactiveShellInit = ''
       set fish_greeting # Disable greeting

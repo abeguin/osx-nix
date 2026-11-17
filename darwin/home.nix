@@ -54,6 +54,7 @@
       colima
       devenv
       claude-code
+      glab
     ];
     username = "${user}";
     homeDirectory = "/Users/${user}";
