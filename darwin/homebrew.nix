@@ -45,7 +45,6 @@
       "intellij-idea"
       "arc"
       "bitwarden"
-      "rancher"
       "nextcloud"
       "keepassxc"
       "microsoft-excel"

@@ -51,6 +51,8 @@
       lazyjj
       lazydocker
       lazycli
+      colima
+      devenv
     ];
     username = "${user}";
     homeDirectory = "/Users/${user}";

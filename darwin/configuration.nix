@@ -33,7 +33,6 @@
       nixfmt
       nixpkgs-fmt
       mas
-      docker
     ];
     variables = {
       LANG = "en_GB.UTF-8";
