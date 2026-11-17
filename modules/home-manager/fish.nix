@@ -7,6 +7,7 @@ in
     enable = true;
     shellInitLast = ''
       eval "$(/opt/homebrew/bin/brew shellenv fish)";
+      eval "$(/etc/profiles/per-user/afo/bin/devenv hook fish | source)";
     '';
     interactiveShellInit = ''
       set fish_greeting # Disable greeting

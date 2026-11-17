@@ -32,7 +32,6 @@
       "opencode"
       "mas"
       "bitwarden-cli"
-      "docker-credential-helper"
       "structurizr-cli"
       "helm"
     ];
