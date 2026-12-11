@@ -1,3 +1,4 @@
 .envrc
 hosts
 *.lock
+.claude/settings.local.json

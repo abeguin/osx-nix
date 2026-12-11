@@ -63,6 +63,7 @@
       "zen"
       "phpstorm"
       "figma"
+      "secretive"
     ];
 
   };
