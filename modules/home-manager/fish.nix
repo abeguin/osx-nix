@@ -34,6 +34,7 @@ in
       grep = "rg";
       find = "fd";
       br = "broot";
+      claude = "nono run --profile claude-local -- claude";
     };
     functions = {
       fish_vcs_prompt = ''
@@ -76,4 +77,11 @@ in
     };
   };
 
+  # Fish loads this file only on the first completion of `nono`.
+  # nono comes from Homebrew, so the script asks the binary for its completions at run time.
+  xdg.configFile."fish/completions/nono.fish".text = ''
+    if command -q nono
+        nono completion fish | source
+    end
+  '';
 }
