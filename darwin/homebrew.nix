@@ -46,7 +46,6 @@
       "firefox"
       "logitech-g-hub"
       "intellij-idea"
-      "arc"
       "bitwarden"
       "nextcloud"
       "keepassxc"
