@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
 {
   programs.fish = {
     enable = true;
@@ -88,5 +88,14 @@
     if command -q nono
         nono completion fish | source
     end
+  '';
+
+  # Completions of `tv` (television). Fish reads only the first tv.fish that
+  # it finds, so this file loads the completions of the package (options and
+  # subcommands), then adds the channel names. The shell integration of
+  # television stays off: it binds Ctrl+T and Ctrl+R, which fzf.fish uses.
+  xdg.configFile."fish/completions/tv.fish".text = ''
+    source ${config.programs.television.package}/share/fish/vendor_completions.d/tv.fish
+    complete -c tv -n __fish_tv_needs_command -f -a "(tv list-channels 2>/dev/null)" -d Channel
   '';
 }
