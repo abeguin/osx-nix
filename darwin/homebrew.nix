@@ -33,7 +33,6 @@
       "mas"
       "bitwarden-cli"
       "structurizr-cli"
-      "helm"
       "nono"
       "docker-credential-helper"
     ];

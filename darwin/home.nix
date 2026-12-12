@@ -18,15 +18,12 @@
         direnv
         shellcheck
         taskwarrior3
-        tig
         gh
         nil
-        jq
+        ruff
         yq-go
         jjui
         frogmouth
-        yazi
-        zellij
         nerd-fonts.fira-code
         #      aerc
         #      notmuch
@@ -41,19 +38,15 @@
         bws
         qemu
         kubectl
+        kubernetes-helm
         k9s
         tealdeer
         ripgrep
-        broot
         ouch
-        fd
         television
         difftastic
-        graphviz
         lazygit
-        lazyjj
         lazydocker
-        lazycli
         colima
         claude-code
         glab
@@ -71,6 +64,8 @@
     jq.enable = true;
     eza.enable = true;
     fd.enable = true;
+    # Replaces the fish plugin "z"; keeps the `z` command and adds `zi`
+    zoxide.enable = true;
     jujutsu.enable = true;
     # Install btop https://github.com/aristocratos/btop
     btop.enable = true;

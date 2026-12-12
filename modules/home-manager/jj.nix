@@ -17,9 +17,10 @@
       };
       fix = {
         tools = {
-          python = {
-            command = [ "python" "-m black" ];
-            patterns = [ "**/*.py" ];
+          # jj fix sends the file on stdin and reads the result on stdout
+          ruff = {
+            command = [ "ruff" "format" "--stdin-filename=$path" "-" ];
+            patterns = [ "glob:'**/*.py'" ];
           };
         };
       };

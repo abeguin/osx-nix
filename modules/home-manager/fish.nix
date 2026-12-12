@@ -17,10 +17,6 @@ in
         src = pkgs.fishPlugins.fish-you-should-use.src;
       }
       {
-        name = "z";
-        src = pkgs.fishPlugins.z.src;
-      }
-      {
         name = "git-abbr";
         src = pkgs.fishPlugins.git-abbr.src;
       }
@@ -33,7 +29,6 @@ in
       cat = "bat";
       grep = "rg";
       find = "fd";
-      br = "broot";
       claude = "nono run --profile claude-local -- claude";
     };
     functions = {

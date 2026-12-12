@@ -29,10 +29,7 @@
   environment = {
     systemPackages = with pkgs; [
       git
-      nil
       nixfmt
-      nixpkgs-fmt
-      mas
     ];
     variables = {
       LANG = "en_GB.UTF-8";
