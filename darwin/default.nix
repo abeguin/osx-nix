@@ -59,6 +59,7 @@
               ../modules/home-manager/git.nix
               ../modules/home-manager/helix.nix
               ../modules/home-manager/ssh.nix
+              ../modules/home-manager/signing.nix
               ../modules/home-manager/jj.nix
               ../modules/home-manager/zellij.nix
               ../modules/home-manager/jjui.nix
