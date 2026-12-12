@@ -11,6 +11,11 @@
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Prebuilt database for nix-index and comma
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   # Flake outputs
   outputs =
@@ -29,6 +34,8 @@
       hostname = "Arnauds-MacBook-Pro";
       git_name = "Arnaud Fontaine";
       git_email = "afontaine@kleis.ch";
+      # Location of this repository, for nh and nixd
+      flake_path = "/Users/${user}/repos/afo/osx-nix";
     in
     {
       darwinConfigurations = (
@@ -46,6 +53,7 @@
             hostname
             git_name
             git_email
+            flake_path
             ;
         }
       );

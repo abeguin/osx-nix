@@ -4,6 +4,7 @@
   user,
   user_uid,
   hostname,
+  flake_path,
   ...
 }:
 {
@@ -40,6 +41,12 @@
   # System wide programs
   programs = {
     fish.enable = true;
+    # `nh darwin switch` shows the package diff; add --ask to confirm first.
+    # Keep nh.clean off: it conflicts with nix.gc.automatic below.
+    nh = {
+      enable = true;
+      flake = flake_path;
+    };
   };
 
   # Nix Configuration

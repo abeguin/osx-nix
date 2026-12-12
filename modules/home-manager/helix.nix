@@ -1,4 +1,13 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  hostname,
+  flake_path,
+  ...
+}:
+let
+  flake = ''(builtins.getFlake "${flake_path}")'';
+  darwinOptions = ''${flake}.darwinConfigurations."${hostname}".options'';
+in
 {
   programs.helix = {
     enable = true;
@@ -31,9 +40,37 @@
       };
     };
 
-    extraPackages = [ pkgs.tinymist ];
+    # Language servers; run `hx --health` to see the missing ones
+    extraPackages = with pkgs; [
+      tinymist
+      nixd
+      marksman
+      taplo
+      yaml-language-server
+      bash-language-server
+      ruff
+      ty
+      vscode-langservers-extracted
+      typescript-language-server
+      fish-lsp
+      dockerfile-language-server
+      helm-ls
+      shfmt
+      ltex-ls-plus
+    ];
 
     languages = {
+      # nixd completes the nix-darwin and home-manager options of this flake
+      language-server.nixd = {
+        command = "nixd";
+        config.nixd = {
+          nixpkgs.expr = "import ${flake}.inputs.nixpkgs { }";
+          options = {
+            nix-darwin.expr = darwinOptions;
+            home-manager.expr = "${darwinOptions}.home-manager.users.type.getSubOptions [ ]";
+          };
+        };
+      };
       language-server.tinymist = {
         command = "tinymist";
         config = {
@@ -41,16 +78,46 @@
           formatterMode = "typstyle";
         };
       };
+      # LanguageTool: grammar and spelling for French and English prose
+      language-server.ltex = {
+        command = "ltex-ls-plus";
+        config.ltex = {
+          # "auto" detects the language of each document
+          language = "auto";
+          enabled = [
+            "markdown"
+            "typst"
+          ];
+        };
+      };
       language = [
+        {
+          name = "markdown";
+          language-servers = [
+            "marksman"
+            "ltex"
+          ];
+        }
+        {
+          name = "bash";
+          # shfmt reads the indentation from .editorconfig, if present
+          formatter.command = "shfmt";
+        }
         {
           name = "nix";
           auto-format = true;
           formatter.command = "${pkgs.nixfmt}/bin/nixfmt";
-          language-servers = [ "nil" ];
+          language-servers = [
+            "nixd"
+            "nil"
+          ];
         }
         {
           name = "typst";
-          language-servers = [ "tinymist" ];
+          language-servers = [
+            "tinymist"
+            "ltex"
+          ];
           auto-format = true;
           formatter = {
             command = "tinymist";
