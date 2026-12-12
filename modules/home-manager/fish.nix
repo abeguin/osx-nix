@@ -26,7 +26,9 @@
       cat = "bat";
       grep = "rg";
       find = "fd";
-      claude = "nono run --profile claude-local -- claude";
+      # nono already isolates Claude Code. The Claude Code sandbox cannot
+      # start inside the nono sandbox, so the abbreviation turns it off.
+      claude = "nono run --profile claude-local -- claude --settings '{\"sandbox\":{\"enabled\":false}}'";
     };
     functions = {
       fish_vcs_prompt = ''
