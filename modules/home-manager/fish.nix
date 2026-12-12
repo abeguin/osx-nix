@@ -47,26 +47,37 @@
         if not command -sq jj
             return 1
         end
-        set -l info "$(
-            jj log 2>/dev/null --no-graph --ignore-working-copy --color=always --revisions @ \
+        # jj prints @ first, then the closest ancestor with a local bookmark
+        # (only when @ has no bookmark of its own).
+        set -l lines (
+            jj log 2>/dev/null --no-graph --ignore-working-copy --color=always \
+                --revisions '@ | heads(::@ & bookmarks())' \
                 --template '
-                    separate(" ",
-                        coalesce(
-                            if(!bookmarks, ""),
-                            bookmarks.map(|b| b.name()).join(" ")
+                    if(current_working_copy,
+                        separate(" ",
+                            label("bookmark", local_bookmarks.map(|b| b.name()).join(" ")),
+                            change_id.shortest(6),
+                            coalesce(
+                                description.first_line(),
+                                if(empty,
+                                    label("parent_desc",
+                                        parents.filter(|p| p.description())
+                                            .map(|p| "↳ " ++ p.description().first_line())
+                                            .join(", "))),
+                                label("empty_desc", "(no desc)"),
+                            ),
+                            if(empty, label("empty", "(empty)")),
+                            if(conflict, label("conflict", "×")),
+                            if(divergent, label("divergent", "!")),
                         ),
-                        change_id.shortest(6),
-                        if(description, description.first_line(), label("empty_desc", "(no desc)")),
-                        if(empty, label("empty", "(empty)")),
-                        if(conflict, label("conflict", "×")),
-                        if(divergent, label("divergent", "!")),
-                    )
+                        label("bookmark", local_bookmarks.map(|b| b.name()).join(" ")),
+                    ) ++ "\n"
                 '
-        )"
+        )
         or return 1
-        if test -n "$info"
-            printf ' (%s)' $info
-        end
+        test -n "$lines[1]"; or return 1
+        # Put the closest bookmark before the information on @.
+        printf ' (%s)' (string join ' ' $lines[2] $lines[1])
       '';
     };
   };

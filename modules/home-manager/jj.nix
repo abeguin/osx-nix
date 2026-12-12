@@ -17,6 +17,13 @@
           "$right"
         ];
         merge-editor = "mergiraf";
+        # jj log and jj show mark the signed commits. jj runs ssh-keygen to
+        # verify each signature, so these commands are a little slower.
+        show-cryptographic-signatures = true;
+      };
+      colors = {
+        # Description of the parent in the fish prompt when @ is empty.
+        parent_desc = "bright black";
       };
       templates = {
         git_push_bookmark = "'afo/push-' ++ change_id.short()";
