@@ -1,4 +1,8 @@
-{ pkgs, ... }: {
+_: {
 
-  programs.fish = { shellAbbrs = { ff = "fastfetch -l nixos"; }; };
+  programs.fish = {
+    shellAbbrs = {
+      ff = "fastfetch -l nixos";
+    };
+  };
 }

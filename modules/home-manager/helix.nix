@@ -60,34 +60,36 @@ in
     ];
 
     languages = {
-      # nixd completes the nix-darwin and home-manager options of this flake
-      language-server.nixd = {
-        command = "nixd";
-        config.nixd = {
-          nixpkgs.expr = "import ${flake}.inputs.nixpkgs { }";
-          options = {
-            nix-darwin.expr = darwinOptions;
-            home-manager.expr = "${darwinOptions}.home-manager.users.type.getSubOptions [ ]";
+      language-server = {
+        # nixd completes the nix-darwin and home-manager options of this flake
+        nixd = {
+          command = "nixd";
+          config.nixd = {
+            nixpkgs.expr = "import ${flake}.inputs.nixpkgs { }";
+            options = {
+              nix-darwin.expr = darwinOptions;
+              home-manager.expr = "${darwinOptions}.home-manager.users.type.getSubOptions [ ]";
+            };
           };
         };
-      };
-      language-server.tinymist = {
-        command = "tinymist";
-        config = {
-          # exportPdf = "onSave";
-          formatterMode = "typstyle";
+        tinymist = {
+          command = "tinymist";
+          config = {
+            # exportPdf = "onSave";
+            formatterMode = "typstyle";
+          };
         };
-      };
-      # LanguageTool: grammar and spelling for French and English prose
-      language-server.ltex = {
-        command = "ltex-ls-plus";
-        config.ltex = {
-          # "auto" detects the language of each document
-          language = "auto";
-          enabled = [
-            "markdown"
-            "typst"
-          ];
+        # LanguageTool: grammar and spelling for French and English prose
+        ltex = {
+          command = "ltex-ls-plus";
+          config.ltex = {
+            # "auto" detects the language of each document
+            language = "auto";
+            enabled = [
+              "markdown"
+              "typst"
+            ];
+          };
         };
       };
       language = [

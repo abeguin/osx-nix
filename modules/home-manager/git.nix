@@ -9,9 +9,18 @@
       };
     };
 
-    ignores = [ "local" ".DS_STORE" ".idea" ".envrc" ".helix" ".direnv" ];
+    ignores = [
+      "local"
+      ".DS_STORE"
+      ".idea"
+      ".envrc"
+      ".helix"
+      ".direnv"
+    ];
 
-    lfs = { enable = true; };
+    lfs = {
+      enable = true;
+    };
 
   };
   programs.difftastic.git.enable = true;

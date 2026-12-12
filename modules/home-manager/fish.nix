@@ -1,7 +1,4 @@
 { pkgs, ... }:
-let
-  localPath = builtins.toPath ./.;
-in
 {
   programs.fish = {
     enable = true;

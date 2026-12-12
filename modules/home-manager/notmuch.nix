@@ -1,12 +1,18 @@
-{ ... }: {
-  programs.notmuch = { enable = true; };
+_: {
+  programs.notmuch = {
+    enable = true;
+  };
   accounts.email.accounts.afo = {
     address = "afontaine@kleis.ch";
     aerc = {
       enable = true;
-      extraAccounts = { source = "maildir://~/.mail/kleis"; };
+      extraAccounts = {
+        source = "maildir://~/.mail/kleis";
+      };
     };
-    notmuch = { enable = true; };
+    notmuch = {
+      enable = true;
+    };
   };
   accounts.email.maildirBasePath = "~/.mail";
 }

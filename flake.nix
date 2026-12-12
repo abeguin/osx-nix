@@ -1,6 +1,6 @@
 {
   inputs = {
-    nixpkgs-unstable = {
+    nixpkgs = {
       url = "github:NixOS/nixpkgs/nixos-unstable";
     };
     nix-darwin = {
@@ -20,9 +20,7 @@
   # Flake outputs
   outputs =
     inputs@{
-      self,
       nixpkgs,
-      nixpkgs-unstable,
       home-manager,
       nix-darwin,
       ...
@@ -38,24 +36,21 @@
       flake_path = "/Users/${user}/repos/afo/osx-nix";
     in
     {
-      darwinConfigurations = (
-        import ./darwin {
-          inherit (nixpkgs) lib;
-          inherit
-            inputs
-            nixpkgs
-            nixpkgs-unstable
-            home-manager
-            nix-darwin
-            user
-            user_uid
-            system
-            hostname
-            git_name
-            git_email
-            flake_path
-            ;
-        }
-      );
+      darwinConfigurations = import ./darwin {
+        inherit (nixpkgs) lib;
+        inherit
+          inputs
+          nixpkgs
+          home-manager
+          nix-darwin
+          user
+          user_uid
+          system
+          hostname
+          git_name
+          git_email
+          flake_path
+          ;
+      };
     };
 }

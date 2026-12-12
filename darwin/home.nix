@@ -1,7 +1,5 @@
 {
-  config,
   pkgs,
-  pkgs-unstable,
   user,
   ...
 }:
@@ -10,62 +8,61 @@
   fonts.fontconfig.enable = true;
 
   home = {
-    packages =
-      with pkgs;
-      [
-        claude-code
-        docker
-        direnv
-        shellcheck
-        taskwarrior3
-        gh
-        nil
-        ruff
-        yq-go
-        jjui
-        frogmouth
-        nerd-fonts.fira-code
-        #      aerc
-        #      notmuch
-        #      meli
-        #      isync
-        #      bitwarden-cli
-        gh-dash
-        graphviz
-        plantuml
-        drawio
-        utm
-        bws
-        qemu
-        kubectl
-        kubernetes-helm
-        k9s
-        tealdeer
-        ripgrep
-        ouch
-        difftastic
-        # Nix linters
-        statix
-        deadnix
-        # General tools
-        uv
-        # Recent Python for uv and uvx, instead of the Python 3.9 from Xcode
-        python3
-        typst
-        xh
-        dua
-        sd
-        # Interactive find and replace across a project
-        scooter
-        lazygit
-        lazydocker
-        # Explore the layers of a Docker image
-        dive
-        colima
-        claude-code
-        glab
-      ]
-      ++ [ pkgs-unstable.devenv ];
+    packages = with pkgs; [
+      docker
+      watchexec
+      inlyne
+      aider-chat
+      shellcheck
+      taskwarrior3
+      gh
+      nil
+      ruff
+      yq-go
+      jjui
+      frogmouth
+      nerd-fonts.fira-code
+      #      aerc
+      #      notmuch
+      #      meli
+      #      isync
+      #      bitwarden-cli
+      gh-dash
+      graphviz
+      plantuml
+      drawio
+      utm
+      bws
+      qemu
+      kubectl
+      kubernetes-helm
+      k9s
+      tealdeer
+      ripgrep
+      ouch
+      difftastic
+      # Nix linters
+      statix
+      deadnix
+      # General tools
+      uv
+      # Recent Python for uv and uvx, instead of the Python 3.9 from Xcode
+      python3
+      typst
+      xh
+      dua
+      sd
+      # Interactive find and replace across a project
+      scooter
+      lazygit
+      lazydocker
+      # Explore the layers of a Docker image
+      dive
+      colima
+      claude-code
+      glab
+      devenv
+    ];
     username = "${user}";
     homeDirectory = "/Users/${user}";
     stateVersion = "26.05";

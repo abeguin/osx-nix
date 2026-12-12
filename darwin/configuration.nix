@@ -1,5 +1,4 @@
 {
-  config,
   pkgs,
   user,
   user_uid,
@@ -137,7 +136,6 @@
         # most recently used spaces
         mru-spaces = false;
         persistent-apps = [
-          { app = "/Applications/Arc.app"; }
           { app = "/Applications/IntelliJ IDEA.app"; }
           { app = "/Applications/iTerm.app"; }
           { app = "/Applications/Bitwarden.app"; }
