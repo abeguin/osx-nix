@@ -45,6 +45,9 @@
     };
   };
 
+  # Personal Claude Code skill for jj, available in all projects
+  home.file.".claude/skills/jj-vcs".source = ./claude-skills/jj-vcs;
+
   programs.fish = {
     shellAbbrs = {
       jjla = "jj log -r 'all()' -n 15";
